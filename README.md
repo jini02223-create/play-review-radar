@@ -34,3 +34,7 @@ npm start
 ## 데이터
 
 공개 Google Play 검색과 리뷰 수집에 [@mradex77/google-play-scraper](https://github.com/MrAdex77/google-play-scraper)를 사용합니다.
+
+## 라이선스
+
+[MIT License](LICENSE)
