@@ -10,6 +10,7 @@ const assets = new Map([
   ['/styles.css', ['styles.css', 'text/css']],
 ]);
 let busy = false;
+const supportedDays = new Set([30, 90, 180, 365]);
 
 function json(res, code, data) {
   res.writeHead(code, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
@@ -50,12 +51,17 @@ createServer(async (req, res) => {
   const input = await readInput(req);
   const topic = typeof input?.topic === 'string' ? input.topic.trim().replace(/\s+/g, ' ') : '';
   if (!topic || topic.length > 100) return json(res, 400, { error: '검색어를 1~100자로 입력하세요.' });
+  const days = input?.days ?? 90;
+  if (!supportedDays.has(days)) return json(res, 400, { error: '지원하는 리뷰 기간을 선택하세요.' });
   if (busy) return json(res, 429, { error: '이전 검색이 진행 중입니다.' });
+  const controller = new AbortController();
+  res.once('close', () => { if (!res.writableEnded) controller.abort(); });
   busy = true;
   try {
-    const catalog = await lookupCatalog(topic);
+    const catalog = await lookupCatalog(topic, days, controller.signal);
     return json(res, 200, catalog);
   } catch {
+    if (controller.signal.aborted) return;
     return json(res, 502, { error: 'Google Play 검색에 실패했습니다. 잠시 후 다시 시도하세요.' });
   } finally {
     busy = false;

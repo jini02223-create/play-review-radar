@@ -15,7 +15,10 @@
       <h1>다음 앱에서 무엇부터<br class="break"> 개선할까요?</h1>
       <p>기능을 검색하면 상위 앱의 최근 리뷰에서 반복되는 불편과 확인할 개선안을 찾습니다.</p>
       <form id="search">
-        <label for="topic">만들 앱의 핵심 기능</label>
+        <div class="search-label">
+          <label for="topic">만들 앱의 핵심 기능</label>
+          <label for="days">리뷰 기간 <select id="days"><option value="30">최근 30일</option><option value="90" selected>최근 90일</option><option value="180">최근 180일</option><option value="365">최근 1년</option></select></label>
+        </div>
         <div class="search-bar"><input id="topic" required type="search" maxlength="100" name="topic" value="PDF 스캔" placeholder="예: PDF 스캔, 영수증 스캐너"><button>리뷰 분석</button></div>
       </form>
     </section>
@@ -23,13 +26,12 @@
     <div id="report" hidden aria-busy="false">
       <div class="report-head">
         <h2 id="report-title">리뷰 분석</h2>
-        <label>리뷰 기간 <select id="days"><option value="30">최근 30일</option><option value="90" selected>최근 90일</option><option value="180">최근 180일</option><option value="365">최근 1년</option></select></label>
       </div>
       <dl id="stats" class="stats"></dl>
       <div class="report-grid">
         <section aria-labelledby="ideas-heading" class="ideas">
           <h2 id="ideas-heading">첫 출시에서 확인할 개선안</h2>
-          <p class="subtle">두 앱 이상에서 반복된 문제를 우선 표시합니다.</p>
+          <p class="subtle">두 앱 이상에서 나온 불편을 리뷰 언급 횟수 순으로 보여줍니다. 같은 리뷰에서 같은 불편은 한 번만 셉니다.</p>
           <div id="issues"></div>
           <details id="extras" class="extras" hidden><summary>다른 리뷰 신호</summary><div id="extra-issues"></div></details>
         </section>
