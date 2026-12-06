@@ -1,0 +1,9 @@
+{
+  "name": "play-review-radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "@mradex77/google-play-scraper": "1.6.0" }
+}

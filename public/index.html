@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="한국 Google Play 경쟁 앱의 리뷰에서 여러 앱에 반복되는 불편을 찾습니다.">
+  <title>Play Review Radar</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="frame"><strong>Play Review Radar</strong><span>한국 Google Play</span></div></header>
+  <main class="frame">
+    <section class="intro">
+      <h1>다음 앱에서 무엇부터<br class="break"> 개선할까요?</h1>
+      <p>기능을 검색하면 상위 앱의 최근 리뷰에서 반복되는 불편과 확인할 개선안을 찾습니다.</p>
+      <form id="search">
+        <label for="topic">만들 앱의 핵심 기능</label>
+        <div class="search-bar"><input id="topic" required type="search" maxlength="100" name="topic" value="PDF 스캔" placeholder="예: PDF 스캔, 영수증 스캐너"><button>리뷰 분석</button></div>
+      </form>
+    </section>
+    <p id="status" role="status">검색을 시작하면 앱별 수집 범위와 리뷰 근거를 볼 수 있습니다.</p>
+    <div id="report" hidden aria-busy="false">
+      <div class="report-head">
+        <h2 id="report-title">리뷰 분석</h2>
+        <label>리뷰 기간 <select id="days"><option value="30">최근 30일</option><option value="90" selected>최근 90일</option><option value="180">최근 180일</option><option value="365">최근 1년</option></select></label>
+      </div>
+      <dl id="stats" class="stats"></dl>
+      <div class="report-grid">
+        <section aria-labelledby="ideas-heading" class="ideas">
+          <h2 id="ideas-heading">첫 출시에서 확인할 개선안</h2>
+          <p class="subtle">두 앱 이상에서 반복된 문제를 우선 표시합니다.</p>
+          <div id="issues"></div>
+          <details id="extras" class="extras" hidden><summary>다른 리뷰 신호</summary><div id="extra-issues"></div></details>
+        </section>
+        <aside aria-labelledby="apps-heading">
+          <h2 id="apps-heading">검색된 앱</h2>
+          <p class="subtle">경쟁 앱을 선택하거나 제외하면 분석이 갱신됩니다.</p>
+          <ol id="apps"></ol>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
